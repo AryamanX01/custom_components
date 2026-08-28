@@ -1,75 +1,34 @@
-# React + TypeScript + Vite
+# Accessible UI Primitives
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A collection of complex, highly interactive UI components built completely from scratch in React and TypeScript. This project focuses strictly on **W3C ARIA specifications**, keyboard accessibility, and performance optimization—without relying on any external component libraries.
 
-Currently, two official plugins are available:
+##Deployed Link
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+** [View Live Demo](https://aryamanx01.github.io/custom_components/)**
 
-## React Compiler
+##  Components Built
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Multi-Select Dropdown
+A fully accessible dropdown menu that manages virtual focus without moving the actual browser focus.
+* **Accessibility:** Uses `aria-activedescendant` for seamless screen-reader navigation.
+* **Interactions:** Full keyboard support (`Space`/`Enter` to toggle, `Arrows` to navigate, `Escape` to close).
+  
 
-## Expanding the ESLint configuration
+### 2. Sortable List (Drag & Drop)
+A reorderable list that supports both native mouse dragging and strict keyboard manipulation.
+* **Accessibility:** Implements an `aria-live` region to announce grab/drop/move events directly to screen readers.
+* **Mouse:** HTML5 Drag and Drop API with visual drop-target indicators.
+* **Keyboard:** Press `Space` to grab, `Up/Down` arrows to reorder, and `Space` to drop.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 3. Virtualized Long List
+A highly performant list designed to render 10,000+ items without lagging the DOM.
+* **Performance:** Calculates scroll positions mathematically to only render the ~10 nodes visible on the screen.
+* **Accessibility:** Injects W3C "ARIA lies" (`aria-setsize` and `aria-posinset`) so screen readers correctly identify the list as having 10,000 items, despite only 10 existing in the DOM.
+* **Auto-Scroll:** Custom mathematical keyboard logic pushes the scrollbar down automatically as the user arrows through the list.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+## 🛠️ Tech Stack
+* **Framework:** React 18
+* **Language:** TypeScript
+* **Styling:** Vanilla CSS (Custom Blue/Green Gradient Theme)
+* **Build Tool:** Vite
+* **Deployment:** GitHub Actions -> GitHub Pages
