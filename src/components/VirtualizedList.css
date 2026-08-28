@@ -1,0 +1,42 @@
+.virtual-list-container {
+    width: 300px;
+    overflow-y: auto;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background-color: white;
+    /* Smooth scrolling can sometimes break virtualization calculations, so we keep it auto */
+    scroll-behavior: auto;
+}
+
+.virtual-list-item {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #f3f4f6;
+    color: #374151;
+    user-select: none;
+}
+
+/* Add to existing VirtualizedList.css */
+
+.virtual-list-container:focus {
+    outline: 2px solid #10b981;
+    /* Green focus ring */
+    outline-offset: 2px;
+}
+
+.virtual-list-item {
+    /* ... existing styles ... */
+    cursor: pointer;
+}
+
+/* Visually highlight the item currently tracked by aria-activedescendant */
+.virtual-list-item.focused {
+    background-color: #ccfbf1;
+    /* Soft teal highlight */
+    color: #047857;
+    font-weight: 500;
+    border-left: 3px solid #10b981;
+    /* Green accent bar */
+}

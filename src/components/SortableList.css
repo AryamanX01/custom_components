@@ -1,0 +1,95 @@
+.sortable-list-container {
+    width: 300px;
+    margin-top: 2rem;
+}
+
+.sortable-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+.sortable-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: white;
+}
+
+.sortable-item:last-child {
+    border-bottom: none;
+}
+
+.sortable-item.keyboard-grabbed {
+    background: linear-gradient(to right, #e0f2fe, #d1fae5);
+    /* Soft blue-green lift */
+    border-left: 4px solid #10b981;
+    /* Green accent bar */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    transform: scale(1.02);
+    z-index: 10;
+    position: relative;
+}
+
+.drag-handle {
+    cursor: grab;
+    background: none;
+    border: 1px solid transparent;
+    color: #94a3b8;
+    /* Subtle grey icon */
+    padding: 6px;
+    border-radius: 4px;
+    display: flex;
+}
+
+.drag-handle:focus {
+    outline: 2px solid #10b981;
+    /* Green focus ring */
+    color: #0ea5e9;
+    /* Icon turns blue when focused */
+}
+
+/* Accessibility: Hide text visually but keep it for screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Mouse Dragging States */
+.sortable-item.mouse-dragged {
+    opacity: 0.4;
+    background-color: #f9fafb;
+}
+
+.sortable-item.drop-target {
+    border-top: 2px solid #0ea5e9;
+    /* Blue drop line */
+    padding-top: 10px;
+}
+
+/* Make sure the entire row shows the grab cursor for mouse users */
+.sortable-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: white;
+    cursor: grab;
+    transition: all 0.1s ease;
+}
+
+.sortable-item:active {
+    cursor: grabbing;
+}
